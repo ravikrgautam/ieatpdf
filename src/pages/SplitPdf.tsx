@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback } from 'react'
 import { useDropzone } from 'react-dropzone'
 import { PDFDocument } from 'pdf-lib'
 import * as pdfjsLib from 'pdfjs-dist'
@@ -142,7 +142,8 @@ export default function SplitPdf() {
             copiedPages.forEach((page) => newDoc.addPage(page))
 
             const newPdfBytes = await newDoc.save()
-            const blob = new Blob([newPdfBytes], { type: 'application/pdf' })
+            const safeBytes = Uint8Array.from(newPdfBytes as any)
+            const blob = new Blob([safeBytes], { type: 'application/pdf' })
             const url = URL.createObjectURL(blob)
 
             const link = document.createElement('a')

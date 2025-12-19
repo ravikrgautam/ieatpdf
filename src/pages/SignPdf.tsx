@@ -8,8 +8,6 @@ import {
     ArrowLeft,
     Download,
     RefreshCw,
-    FileText,
-    AlertCircle,
     X,
     Trash2,
     ChevronLeft,
@@ -17,10 +15,7 @@ import {
     Type,
     Image as ImageIcon,
     Copy,
-    Move,
     Check,
-    Minimize2,
-    Maximize2
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
@@ -497,7 +492,8 @@ export default function SignPdf() {
             }
 
             const signedPdfBytes = await pdfDoc.save()
-            const blob = new Blob([signedPdfBytes], { type: 'application/pdf' })
+            const safeBytes = Uint8Array.from(signedPdfBytes as any)
+            const blob = new Blob([safeBytes], { type: 'application/pdf' })
             const url = URL.createObjectURL(blob)
             const link = document.createElement('a')
             link.href = url

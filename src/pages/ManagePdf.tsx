@@ -17,7 +17,7 @@ import {
     useSortable,
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { PDFDocument } from 'pdf-lib'
+import { PDFDocument, RotationTypes } from 'pdf-lib'
 import * as pdfjsLib from 'pdfjs-dist'
 import {
     FileEdit,
@@ -324,14 +324,15 @@ export default function ManagePdf() {
                 // Apply rotation
                 if (page.rotation !== 0) {
                     const currentRotation = copiedPage.getRotation().angle
-                    copiedPage.setRotation({ angle: currentRotation + page.rotation, type: 0 })
+                    copiedPage.setRotation({ angle: currentRotation + page.rotation, type: RotationTypes.Degrees })
                 }
 
                 newDoc.addPage(copiedPage)
             }
 
             const pdfBytes = await newDoc.save()
-            const blob = new Blob([pdfBytes], { type: 'application/pdf' })
+            const safeBytes = Uint8Array.from(pdfBytes as any)
+            const blob = new Blob([safeBytes], { type: 'application/pdf' })
             const url = URL.createObjectURL(blob)
 
             const link = document.createElement('a')

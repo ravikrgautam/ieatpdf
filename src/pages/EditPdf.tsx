@@ -252,7 +252,8 @@ export default function EditPdf() {
         if (!pdfBytes) return
 
         if (masks.length === 0) {
-            const blob = new Blob([pdfBytes], { type: 'application/pdf' })
+            const safeBuffer = pdfBytes instanceof ArrayBuffer ? pdfBytes : (pdfBytes as any)
+            const blob = new Blob([safeBuffer], { type: 'application/pdf' })
             const url = URL.createObjectURL(blob)
             const link = document.createElement('a')
             link.href = url
@@ -309,7 +310,8 @@ export default function EditPdf() {
             }
 
             const modifiedPdfBytes = await pdfDoc.save()
-            const blob = new Blob([modifiedPdfBytes], { type: 'application/pdf' })
+            const safeBytes = Uint8Array.from(modifiedPdfBytes as any)
+            const blob = new Blob([safeBytes], { type: 'application/pdf' })
             const url = URL.createObjectURL(blob)
 
             const link = document.createElement('a')

@@ -209,7 +209,8 @@ export default function JpgToPdf() {
             }
 
             const pdfBytes = await pdfDoc.save()
-            const blob = new Blob([pdfBytes], { type: 'application/pdf' })
+            const safeBytes = Uint8Array.from(pdfBytes as any)
+            const blob = new Blob([safeBytes], { type: 'application/pdf' })
             const url = URL.createObjectURL(blob)
 
             const link = document.createElement('a')
