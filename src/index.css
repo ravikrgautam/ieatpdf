@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Cedarville+Cursive&family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Homemade+Apple&family=La+Belle+Aurore&family=Parisienne&family=Sacramento&family=Satisfy&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+    color-scheme: dark;
+    color: rgba(255, 255, 255, 0.87);
+    background-color: #0f172a;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    background-attachment: fixed;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.5);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #0ea5e9 0%, #d946ef 100%);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #38bdf8 0%, #e879f9 100%);
+}
+
+/* Glass morphism utilities */
+@layer components {
+    .glass {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-light {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .gradient-text {
+        background: linear-gradient(135deg, #0ea5e9 0%, #d946ef 50%, #f97316 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .gradient-border {
+        position: relative;
+        background: rgba(15, 23, 42, 0.8);
+        border-radius: 1rem;
+    }
+
+    .gradient-border::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: inherit;
+        background: linear-gradient(135deg, #0ea5e9, #d946ef, #f97316);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+    }
+
+    .btn-primary {
+        @apply px-6 py-3 bg-gradient-to-r from-primary-500 to-accent-500 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 transform hover:-translate-y-0.5 transition-all duration-300;
+    }
+
+    .btn-secondary {
+        @apply px-6 py-3 glass text-white font-medium rounded-xl hover:bg-white/10 transform hover:-translate-y-0.5 transition-all duration-300 border border-white/10;
+    }
+
+    .card-tool {
+        @apply glass rounded-2xl p-6 cursor-pointer transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300;
+    }
+
+    .input-field {
+        @apply w-full px-4 py-3 glass rounded-xl text-white placeholder-dark-400 focus:outline-none focus:ring-2 focus:ring-primary-500/50 transition-all duration-300;
+    }
+}
+
+/* Page thumbnail styles for PDF manager */
+.page-thumbnail {
+    @apply relative bg-white rounded-lg shadow-lg overflow-hidden;
+    aspect-ratio: 8.5 / 11;
+}
+
+.page-thumbnail.dragging {
+    @apply opacity-50 scale-95;
+}
+
+.page-thumbnail .delete-btn {
+    @apply absolute top-2 right-2 w-6 h-6 rounded-full bg-red-500/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-red-500;
+}
+
+/* Code editor styles */
+.code-editor {
+    @apply w-full h-full font-mono text-sm p-4 bg-dark-950 text-green-400 border border-dark-700 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-primary-500/50;
+}
+
+/* Preview iframe */
+.preview-frame {
+    @apply w-full h-full bg-white rounded-xl;
+}
+
+/* Dropzone styles */
+.dropzone {
+    @apply border-2 border-dashed border-dark-600 rounded-2xl p-8 flex flex-col items-center justify-center text-center transition-all duration-300 cursor-pointer;
+}
+
+.dropzone.active {
+    @apply border-primary-500 bg-primary-500/10;
+}
+
+
+/* Handwriting Fonts */
+.font-dancing {
+    font-family: 'Dancing Script', cursive;
+}
+
+.font-great-vibes {
+    font-family: 'Great Vibes', cursive;
+}
+
+.font-sacramento {
+    font-family: 'Sacramento', cursive;
+}
+
+.font-parisienne {
+    font-family: 'Parisienne', cursive;
+}
+
+.font-allura {
+    font-family: 'Allura', cursive;
+}
+
+.font-alex {
+    font-family: 'Alex Brush', cursive;
+}
+
+.font-satisfy {
+    font-family: 'Satisfy', cursive;
+}
+
+.font-homemade {
+    font-family: 'Homemade Apple', cursive;
+}
+
+.font-cedarville {
+    font-family: 'Cedarville Cursive', cursive;
+}
+
+.font-labelle {
+    font-family: 'La Belle Aurore', cursive;
+}
