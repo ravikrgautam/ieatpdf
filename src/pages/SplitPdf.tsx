@@ -214,7 +214,7 @@ export default function SplitPdf() {
                     <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center space-x-3">
                         <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0" />
                         <p className="text-red-400">{error}</p>
-                        <button
+                        <button title='button'
                             onClick={() => setError('')}
                             className="ml-auto text-red-400 hover:text-red-300"
                         >
